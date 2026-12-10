@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\in\\mathbb N$, define the OEIS A386844 sequence by\n\n$$\na(n)=\\sum_{k=0}^{n}\\binom{3n+2}{k}\\binom{3n-k}{n-k}.\n$$",
+      "id": "sequence-definition",
+      "lean_fragment": "def MatharA386844Target.a (n : ℕ) : ℕ :=\n  ∑ k ∈ Finset.range (n + 1), (3 * n + 2).choose k * (3 * n - k).choose (n - k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&3n(2n-1)a(n)+(-353n^2+1009n-672)a(n-1)\\\\\n&\\qquad +(3938n^2-15029n+13872)a(n-2)-399(3n-4)(3n-5)a(n-3)=0\n&& (n\\geq 3),\\\\[4pt]",
+      "id": "lag-three-recurrence",
+      "lean_fragment": "  (∀ n : ℕ, 3 ≤ n → MatharA386844Target.R3 n = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&n(2n-1)(5n-8)a(n)+(-145n^3+362n^2-264n+63)a(n-1)\\\\\n&\\qquad +3(3n-1)(5n-3)(3n-2)a(n-2)=0\n&& (n\\geq 2).",
+      "id": "lag-two-recurrence",
+      "lean_fragment": "  (∀ n : ℕ, 2 ≤ n → MatharA386844Target.R2 n = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the ordinary generating series $A(z)=\\sum_{n\\geq 0}a(n)z^n\\in\\mathbb Q[[z]]$ D-finite? Explicitly, does there exist $r\\in\\mathbb N$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb Q[z]$, at least one of which is nonzero, such that\n\n$$\n\\sum_{j=0}^{r}p_j(z)D^j A(z)=0.\n$$\n\nHere $D$ denotes formal differentiation, with $D^0A=A$.",
+      "id": "ordinary-d-finiteness",
+      "lean_fragment": "  (∃ r : ℕ, ∃ p : Fin (r + 1) → Polynomial ℚ,\n    (∃ j, p j ≠ 0) ∧ MatharA386844Target.op r p MatharA386844Target.A = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-069d848f20effff3ff6e7cdcaff36c9018e2d113",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states both signed integer recurrences with their inclusive onset bounds and asks for a nonzero polynomial differential operator annihilating the whole ordinary rational formal series.",
+      "credit": "Seiichi Manyama entered OEIS A386844 and its defining sum. R. J. Mathar proposed the recurrences and their shared D-finiteness. The cited Trureturing theorem proves the full conjunction.",
+      "motivation": "The inclusive binomial sum defines the entire sequence directly. Mathar’s two proposed recurrences give exact relations at every index where the lags are defined.",
+      "statement": "For each $n\\in\\mathbb N$, define the OEIS A386844 sequence by\n\n$$\na(n)=\\sum_{k=0}^{n}\\binom{3n+2}{k}\\binom{3n-k}{n-k}.\n$$\n\nDo both of the following recurrences hold at every index in the indicated ranges?\n\n$$\n\\begin{aligned}\n&3n(2n-1)a(n)+(-353n^2+1009n-672)a(n-1)\\\\\n&\\qquad +(3938n^2-15029n+13872)a(n-2)-399(3n-4)(3n-5)a(n-3)=0\n&& (n\\geq 3),\\\\[4pt]\n&n(2n-1)(5n-8)a(n)+(-145n^3+362n^2-264n+63)a(n-1)\\\\\n&\\qquad +3(3n-1)(5n-3)(3n-2)a(n-2)=0\n&& (n\\geq 2).\n\\end{aligned}\n$$\n\nIs the ordinary generating series $A(z)=\\sum_{n\\geq 0}a(n)z^n\\in\\mathbb Q[[z]]$ D-finite? Explicitly, does there exist $r\\in\\mathbb N$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb Q[z]$, at least one of which is nonzero, such that\n\n$$\n\\sum_{j=0}^{r}p_j(z)D^j A(z)=0.\n$$\n\nHere $D$ denotes formal differentiation, with $D^0A=A$.",
+      "title": "Mathar’s two recurrence conjectures and D-finiteness for OEIS A386844"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述两条各自包含起始下标的有符号整数递推，并要求存在一个非零的多项式系数微分算子湮灭整个有理系数普通形式生成级数。",
+      "credit": "Seiichi Manyama 录入 OEIS A386844 并给出定义数列的二项式和。R. J. Mathar 提出两条递推与共同的 D-有限性猜想。所引 Trureturing 定理证明整个合取命题。",
+      "motivation": "含首末项的二项式和直接定义整个数列。Mathar 提出的两条递推式询问滞后项都有定义时是否存在逐项成立的精确关系。",
+      "statement": "对每个 $n\\in\\mathbb N$，定义 OEIS A386844 数列\n\n$$\na(n)=\\sum_{k=0}^{n}\\binom{3n+2}{k}\\binom{3n-k}{n-k}.\n$$\n\n以下两条递推式是否对各自标明范围内的每个下标都成立？\n\n$$\n\\begin{aligned}\n&3n(2n-1)a(n)+(-353n^2+1009n-672)a(n-1)\\\\\n&\\qquad +(3938n^2-15029n+13872)a(n-2)-399(3n-4)(3n-5)a(n-3)=0\n&& (n\\geq 3),\\\\[4pt]\n&n(2n-1)(5n-8)a(n)+(-145n^3+362n^2-264n+63)a(n-1)\\\\\n&\\qquad +3(3n-1)(5n-3)(3n-2)a(n-2)=0\n&& (n\\geq 2).\n\\end{aligned}\n$$\n\n其普通生成级数 $A(z)=\\sum_{n\\geq 0}a(n)z^n\\in\\mathbb Q[[z]]$ 是否为 D-有限的？具体而言，是否存在 $r\\in\\mathbb N$ 和多项式 $p_0,\\ldots,p_r\\in\\mathbb Q[z]$，使得至少一个多项式非零，且\n\n$$\n\\sum_{j=0}^{r}p_j(z)D^j A(z)=0.\n$$\n\n这里 $D$ 表示形式微分，且 $D^0A=A$。",
+      "title": "Mathar 关于 OEIS A386844 的两条递推与 D-有限性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-152029-6F25-mathar-a386844-twin-recurrences-dfinite",
+  "review_scope": {
+    "boundary_cases": "The sum includes both k endpoints and n=0, the recurrences include n=3 and n=2 respectively, and the formal derivative at order zero is the identity.",
+    "correspondence": {
+      "conclusion": "The first two conjuncts assert the two signed expressions vanish throughout their respective ranges. The third asserts that the full ordinary series is annihilated.",
+      "correspondence": "The frozen prose and both saved translations share the same formulas. The Lean definitions retain every coefficient, lag, onset guard, derivative order and the nonzero coefficient requirement.",
+      "definitions": "Lean uses the same inclusive binomial sum and the power series with its rational coefficients. Its differential operator iterates the formal derivative and multiplies by embedded rational polynomials.",
+      "hypotheses": "The archive fixes the first applicable natural indices as 3 and 2. Signed recurrence arithmetic is over the integers and the polynomial family must contain a nonzero element.",
+      "reviewer": "site-review-5LL0AvCRRLfkycDoNg1UV0DHDeNYCQhqQLYmhDddu78",
+      "scope": "This target covers the two conjectured recurrences and their shared ordinary D-finiteness. The archive follow-up on minimum annihilator order is outside the target.",
+      "source_statement": "OEIS A386844 revision 16 FORMULA entries 6 and 7 ask for the two exact recurrences and share the claim of D-finiteness for the sequence defined in the entry heading."
+    },
+    "dependencies": "The recurrence conjuncts use the inclusive sum and integer arithmetic. The differential conjunct uses its coefficients and Mathlib formal differentiation and polynomial inclusion.",
+    "domains": "Sequence and lag indices are natural. Recurrence values are computed in the integers, and the series and polynomials have rational coefficients.",
+    "nonvacuity": "Both recurrence guards admit their first indices and all larger ones. The polynomial differential equation requires at least one nonzero coefficient polynomial.",
+    "preparer": "site-publication-069d848f20effff3ff6e7cdcaff36c9018e2d113",
+    "reviewer": "site-review-5LL0AvCRRLfkycDoNg1UV0DHDeNYCQhqQLYmhDddu78",
+    "source_sha256": "30604dd912cd84e8dbd47b51fdb2455c8db79f17db965abc60dbab3afbeefa5e",
+    "target_digest": "6f429f8bc9bc3ece04ffbad0c171510796c6670af0fa9a33ca4aa1bee9364259"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A386844, revision 16, the sixth and seventh entries in FORMULA, both beginning “Conjecture D-finite with recurrence”. The entry heading defines the sequence, and OFFSET gives the initial index 0.",
+    "path": "README.md",
+    "prior_credit": "Seiichi Manyama entered the sequence and its defining sum. R. J. Mathar posed the two conjectures. The cited Trureturing theorem proves both recurrences from the natural lag bounds and supplies a nonzero homogeneous differential equation for the complete ordinary series.",
+    "revision": "069d848f20effff3ff6e7cdcaff36c9018e2d113",
+    "sha256": "30604dd912cd84e8dbd47b51fdb2455c8db79f17db965abc60dbab3afbeefa5e"
+  },
+  "source_digest": "30604dd912cd84e8dbd47b51fdb2455c8db79f17db965abc60dbab3afbeefa5e",
+  "sources": {
+    "README.md": {
+      "sha256": "30604dd912cd84e8dbd47b51fdb2455c8db79f17db965abc60dbab3afbeefa5e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef MatharA386844Target.a (n : ℕ) : ℕ :=\n  ∑ k ∈ Finset.range (n + 1), (3 * n + 2).choose k * (3 * n - k).choose (n - k)\n\ndef MatharA386844Target.R3 (n : ℕ) : ℤ :=\n  let m : ℤ := n\n  3 * m * (2 * m - 1) * (MatharA386844Target.a n : ℤ) +\n    (-353 * m^2 + 1009 * m - 672) * (MatharA386844Target.a (n - 1) : ℤ) +\n    (3938 * m^2 - 15029 * m + 13872) * (MatharA386844Target.a (n - 2) : ℤ) -\n    399 * (3 * m - 4) * (3 * m - 5) * (MatharA386844Target.a (n - 3) : ℤ)\n\ndef MatharA386844Target.R2 (n : ℕ) : ℤ :=\n  let m : ℤ := n\n  m * (2 * m - 1) * (5 * m - 8) * (MatharA386844Target.a n : ℤ) +\n    (-145 * m^3 + 362 * m^2 - 264 * m + 63) * (MatharA386844Target.a (n - 1) : ℤ) +\n    3 * (3 * m - 1) * (5 * m - 3) * (3 * m - 2) * (MatharA386844Target.a (n - 2) : ℤ)\n\nnoncomputable def MatharA386844Target.A : PowerSeries ℚ :=\n  PowerSeries.mk fun n => (MatharA386844Target.a n : ℚ)\n\nnoncomputable def MatharA386844Target.D (j : ℕ) (f : PowerSeries ℚ) : PowerSeries ℚ :=\n  (fun g : PowerSeries ℚ => PowerSeries.derivative g)^[j] f\n\nnoncomputable def MatharA386844Target.op (r : ℕ) (p : Fin (r + 1) → Polynomial ℚ)\n    (f : PowerSeries ℚ) : PowerSeries ℚ :=\n  ∑ j : Fin (r + 1), (p j : PowerSeries ℚ) * MatharA386844Target.D j.val f\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 3 ≤ n → MatharA386844Target.R3 n = 0) ∧\n  (∀ n : ℕ, 2 ≤ n → MatharA386844Target.R2 n = 0) ∧\n  (∃ r : ℕ, ∃ p : Fin (r + 1) → Polynomial ℚ,\n    (∃ j, p j ≠ 0) ∧ MatharA386844Target.op r p MatharA386844Target.A = 0)\n",
+    "state": "preparing",
+    "target_digest": "6f429f8bc9bc3ece04ffbad0c171510796c6670af0fa9a33ca4aa1bee9364259"
+  },
+  "target_id": "proposition"
+}
