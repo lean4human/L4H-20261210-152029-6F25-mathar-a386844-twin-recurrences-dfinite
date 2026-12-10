@@ -24,6 +24,30 @@
           "value": "两条多项式递推式给出该二项式和各项之间的精确恒等关系。一个非零的多项式系数微分算子湮灭整个普通生成级数。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum includes both k endpoints and n=0, the recurrences include n=3 and n=2 respectively, and the formal derivative at order zero is the identity.",
+        "correspondence": {
+          "conclusion": "The first two conjuncts assert the two signed expressions vanish throughout their respective ranges. The third asserts that the full ordinary series is annihilated.",
+          "correspondence": "The frozen prose and both saved translations share the same formulas. The Lean definitions retain every coefficient, lag, onset guard, derivative order and the nonzero coefficient requirement.",
+          "definitions": "Lean uses the same inclusive binomial sum and the power series with its rational coefficients. Its differential operator iterates the formal derivative and multiplies by embedded rational polynomials.",
+          "hypotheses": "The archive fixes the first applicable natural indices as 3 and 2. Signed recurrence arithmetic is over the integers and the polynomial family must contain a nonzero element.",
+          "reviewer": "site-review-5LL0AvCRRLfkycDoNg1UV0DHDeNYCQhqQLYmhDddu78",
+          "scope": "This target covers the two conjectured recurrences and their shared ordinary D-finiteness. The archive follow-up on minimum annihilator order is outside the target.",
+          "source_statement": "OEIS A386844 revision 16 FORMULA entries 6 and 7 ask for the two exact recurrences and share the claim of D-finiteness for the sequence defined in the entry heading."
+        },
+        "dependencies": "The recurrence conjuncts use the inclusive sum and integer arithmetic. The differential conjunct uses its coefficients and Mathlib formal differentiation and polynomial inclusion.",
+        "domains": "Sequence and lag indices are natural. Recurrence values are computed in the integers, and the series and polynomials have rational coefficients.",
+        "evidence": {
+          "audit_sha256": "014d997cf96efeec020ab5656ec397bc55b0a22487b7012628e0522b951d1621",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0f20634078243e42f49f2f472e654240434b47d4411467aff318a1d408aaa7fe"
+        },
+        "nonvacuity": "Both recurrence guards admit their first indices and all larger ones. The polynomial differential equation requires at least one nonzero coefficient polynomial.",
+        "preparer": "site-publication-069d848f20effff3ff6e7cdcaff36c9018e2d113",
+        "reviewer": "site-review-5LL0AvCRRLfkycDoNg1UV0DHDeNYCQhqQLYmhDddu78",
+        "source_sha256": "30604dd912cd84e8dbd47b51fdb2455c8db79f17db965abc60dbab3afbeefa5e",
+        "target_digest": "6f429f8bc9bc3ece04ffbad0c171510796c6670af0fa9a33ca4aa1bee9364259"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "069d848f20effff3ff6e7cdcaff36c9018e2d113",
         "sha256": "30604dd912cd84e8dbd47b51fdb2455c8db79f17db965abc60dbab3afbeefa5e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f429f8bc9bc3ece04ffbad0c171510796c6670af0fa9a33ca4aa1bee9364259"
     }
   }
