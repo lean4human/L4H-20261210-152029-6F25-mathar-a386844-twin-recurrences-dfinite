@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-152029-6F25-mathar-a386844-twin-recurrences-dfinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n\\in\\mathbb N$, define the OEIS A386844 sequence by\n\n$$\na(n)=\\sum_{k=0}^{n}\\binom{3n+2}{k}\\binom{3n-k}{n-k}.\n$$\n\nDo both of the following recurrences hold at every index in the indicated ranges?\n\n$$\n\\begin{aligned}\n&3n(2n-1)a(n)+(-353n^2+1009n-672)a(n-1)\\\\\n&\\qquad +(3938n^2-15029n+13872)a(n-2)-399(3n-4)(3n-5)a(n-3)=0\n&& (n\\geq 3),\\\\[4pt]\n&n(2n-1)(5n-8)a(n)+(-145n^3+362n^2-264n+63)a(n-1)\\\\\n&\\qquad +3(3n-1)(5n-3)(3n-2)a(n-2)=0\n&& (n\\geq 2).\n\\end{aligned}\n$$\n\nIs the ordinary generating series $A(z)=\\sum_{n\\geq 0}a(n)z^n\\in\\mathbb Q[[z]]$ D-finite? Explicitly, does there exist $r\\in\\mathbb N$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb Q[z]$, at least one of which is nonzero, such that\n\n$$\n\\sum_{j=0}^{r}p_j(z)D^j A(z)=0.\n$$\n\nHere $D$ denotes formal differentiation, with $D^0A=A$.",
+          "title": "Mathar’s two recurrence conjectures and D-finiteness for OEIS A386844",
+          "value": "The two polynomial recurrences give exact identities for the terms of the binomial sum. A nonzero polynomial differential operator annihilates the entire ordinary generating series."
+        },
+        "zh": {
+          "statement": "对每个 $n\\in\\mathbb N$，定义 OEIS A386844 数列\n\n$$\na(n)=\\sum_{k=0}^{n}\\binom{3n+2}{k}\\binom{3n-k}{n-k}.\n$$\n\n以下两条递推式是否对各自标明范围内的每个下标都成立？\n\n$$\n\\begin{aligned}\n&3n(2n-1)a(n)+(-353n^2+1009n-672)a(n-1)\\\\\n&\\qquad +(3938n^2-15029n+13872)a(n-2)-399(3n-4)(3n-5)a(n-3)=0\n&& (n\\geq 3),\\\\[4pt]\n&n(2n-1)(5n-8)a(n)+(-145n^3+362n^2-264n+63)a(n-1)\\\\\n&\\qquad +3(3n-1)(5n-3)(3n-2)a(n-2)=0\n&& (n\\geq 2).\n\\end{aligned}\n$$\n\n其普通生成级数 $A(z)=\\sum_{n\\geq 0}a(n)z^n\\in\\mathbb Q[[z]]$ 是否为 D-有限的？具体而言，是否存在 $r\\in\\mathbb N$ 和多项式 $p_0,\\ldots,p_r\\in\\mathbb Q[z]$，使得至少一个多项式非零，且\n\n$$\n\\sum_{j=0}^{r}p_j(z)D^j A(z)=0.\n$$\n\n这里 $D$ 表示形式微分，且 $D^0A=A$。",
+          "title": "Mathar 关于 OEIS A386844 的两条递推与 D-有限性猜想",
+          "value": "两条多项式递推式给出该二项式和各项之间的精确恒等关系。一个非零的多项式系数微分算子湮灭整个普通生成级数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A386844, revision 16, the sixth and seventh entries in FORMULA, both beginning “Conjecture D-finite with recurrence”. The entry heading defines the sequence, and OFFSET gives the initial index 0.",
+        "path": "README.md",
+        "prior_credit": "Seiichi Manyama entered the sequence and its defining sum. R. J. Mathar posed the two conjectures. The cited Trureturing theorem proves both recurrences from the natural lag bounds and supplies a nonzero homogeneous differential equation for the complete ordinary series.",
+        "revision": "069d848f20effff3ff6e7cdcaff36c9018e2d113",
+        "sha256": "30604dd912cd84e8dbd47b51fdb2455c8db79f17db965abc60dbab3afbeefa5e"
+      },
+      "state": "preparing",
+      "target_digest": "6f429f8bc9bc3ece04ffbad0c171510796c6670af0fa9a33ca4aa1bee9364259"
+    }
+  }
 }
