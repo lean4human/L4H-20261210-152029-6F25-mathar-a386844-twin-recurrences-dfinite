@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the summation still contains k=0, and its two binomial factors are both 1.",
+      "clause": "sequence-definition",
+      "conclusion": "The same resulting sequence a is used by both recurrence expressions and supplies every coefficient of the ordinary series.",
+      "definitions": "The summand is exactly choose(3n+2,k) times choose(3n−k,n−k), with a natural-valued result.",
+      "dependencies": "Mathlib supplies natural binomial coefficients and the finite sum. The formula itself is given by the OEIS entry heading.",
+      "hypotheses": "Membership in range (n + 1) provides k ≤ n, hence also k ≤ 3n and both displayed differences have their ordinary natural values.",
+      "nonvacuity": "Every natural index has a nonempty summation range because k=0 belongs to range (n + 1).",
+      "quantifiers": "The definition is total on natural n, and its finite sum visits every natural k from 0 through n.",
+      "scope_and_credit": "Seiichi Manyama is credited for the entry and its defining sequence, and R. J. Mathar for the later dated conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the included onset n=3 the furthest lag is n−3=0. The guard rules out evaluating the claim at pre-onset indices.",
+      "clause": "lag-three-recurrence",
+      "conclusion": "For every allowed n the exact four-term signed expression equals integer zero, giving the first conjunct of the positive target.",
+      "definitions": "R3 matches all four signed terms of FORMULA entry 6, with coefficients computed after casting n to the integers.",
+      "dependencies": "This conjunct uses only the shared sequence and signed integer arithmetic. It assumes neither the second recurrence nor D-finiteness.",
+      "hypotheses": "The natural guard 3 ≤ n makes the lags n−1, n−2 and n−3 valid, while the sequence values are cast to integers.",
+      "nonvacuity": "The index n=3 satisfies the guard and every larger natural index also falls within the quantified domain.",
+      "quantifiers": "One implication is asserted for each natural n. Its premise 3 ≤ n includes the first index and every subsequent one.",
+      "scope_and_credit": "Mathar signed FORMULA entry 6. The Trureturing preregistration supplies the natural-lag onset absent from the OEIS wording.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the included onset n=2 the furthest lag is n−2=0. Pre-onset indices are outside the required range.",
+      "clause": "lag-two-recurrence",
+      "conclusion": "For every allowed n the exact three-term signed expression equals integer zero, giving the second conjunct of the positive target.",
+      "definitions": "R2 matches all three signed terms of FORMULA entry 7, including the cubic coefficient and the plus sign on the lag-two term.",
+      "dependencies": "This conjunct uses the same inclusive sum and the specified integer casts. The first recurrence is not a premise of this clause.",
+      "hypotheses": "The guard 2 ≤ n makes both lag indices valid. The coefficients and values of a enter signed arithmetic over the integers.",
+      "nonvacuity": "The index n=2 satisfies the guard and every larger natural index also falls within the quantified domain.",
+      "quantifiers": "One implication is asserted for each natural n. Its premise 2 ≤ n includes the first index and every subsequent one.",
+      "scope_and_credit": "Mathar signed FORMULA entry 7. The Trureturing preregistration records the inclusive onset n=2 for the frozen interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient of degree zero belongs to A. The index j=0 contributes p₀A since zero iterations act as the identity.",
+      "clause": "ordinary-d-finiteness",
+      "conclusion": "The homogeneous operator annihilates the complete series as an equality of formal power series, with no analytic convergence hypothesis.",
+      "definitions": "A uses every coefficient of the same sequence cast to the rationals. D is iterated formal differentiation and op sums over all j from 0 through r.",
+      "dependencies": "The assertion uses Mathlib formal power series, rational polynomials, differentiation and the shared sequence. It is a conjunct alongside both recurrences.",
+      "hypotheses": "The polynomial family must contain a nonzero member. Polynomial coefficients embed into the rational formal series ring.",
+      "nonvacuity": "The nonzero-polynomial witness excludes the zero operator. The fixed theorem supplies r=4 and its coefficient p₀ is the nonzero constant 420.",
+      "quantifiers": "There exist a natural r and a family of rational polynomials indexed by Fin (r + 1), together with some j having p j ≠ 0.",
+      "scope_and_credit": "D-finiteness is shared by both of Mathar’s entries. Trureturing proves existence of an order-four witness, while minimality is a separate archive follow-up.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0f20634078243e42f49f2f472e654240434b47d4411467aff318a1d408aaa7fe",
+  "repository": "lean4human/L4H-20261210-152029-6F25-mathar-a386844-twin-recurrences-dfinite",
+  "reviewer_operation": "site-review-5LL0AvCRRLfkycDoNg1UV0DHDeNYCQhqQLYmhDddu78",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the inclusive binomial sequence, both exact signed recurrences at every index from their respective natural-lag onsets, and the existence of a nonzero homogeneous polynomial differential annihilator for the full ordinary rational series. All four obligations are anchored below. The dated OEIS entries supply the conjectures and the preregistered archive supplies their onset interpretation. The fixed upstream theorem has the same positive conjunction.",
+  "source_digest": "30604dd912cd84e8dbd47b51fdb2455c8db79f17db965abc60dbab3afbeefa5e",
+  "target_id": "proposition"
+}
